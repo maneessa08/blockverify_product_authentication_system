@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BlockVerify — Product Authenticity System</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ROLE SELECTION SCREEN
+══════════════════════════════════════════════════════════════ -->
+<div id="roleScreen" class="role-screen">
+  <div class="role-hero">
+    <div class="role-logo">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="12" fill="#6366f1"/>
+        <path d="M24 8L36 14V26C36 32.627 30.627 38 24 38C17.373 38 12 32.627 12 26V14L24 8Z" stroke="white" stroke-width="2" fill="none"/>
+        <path d="M19 24L22 27L29 20" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1 class="role-title">BlockVerify</h1>
+    <p class="role-sub">Blockchain-Based Product Authenticity Verification System<br/>Select your role to continue</p>
+  </div>
+  <div class="role-cards">
+    <div class="role-card manufacturer" onclick="selectRole('manufacturer')">
+      <div class="role-card-icon">🏭</div>
+      <h3>Manufacturer</h3>
+      <p>Register products on the blockchain and manage your catalogue</p>
+      <span class="role-badge manufacturer-badge">Register &amp; Manage</span>
+    </div>
+    <div class="role-card retailer" onclick="selectRole('retailer')">
+      <div class="role-card-icon">🏪</div>
+      <h3>Retailer</h3>
+      <p>Receive products and transfer ownership to customers</p>
+      <span class="role-badge retailer-badge">Distribute &amp; Verify</span>
+    </div>
+    <div class="role-card customer" onclick="selectRole('customer')">
+      <div class="role-card-icon">👤</div>
+      <h3>Customer</h3>
+      <p>Verify product authenticity before purchasing</p>
+      <span class="role-badge customer-badge">Verify Products</span>
+    </div>
+  </div>
+  <p class="role-footer">Powered by Hyperledger Fabric v2.5.15 | Channel: mychannel | Chaincode: productverification</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN APP
+══════════════════════════════════════════════════════════════ -->
+<div id="mainApp" class="app-layout hidden">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <rect width="48" height="48" rx="10" fill="var(--role-color)"/>
+          <path d="M24 8L36 14V26C36 32.627 30.627 38 24 38C17.373 38 12 32.627 12 26V14L24 8Z" stroke="white" stroke-width="2" fill="none"/>
+          <path d="M19 24L22 27L29 20" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="sidebar-brand">BlockVerify</div>
+        <div id="roleLabel" class="sidebar-role">MANUFACTURER</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="nav-section-label">NAVIGATION</p>
+      <a class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <div id="mfgNav">
+        <a class="nav-item" data-page="register" onclick="showPage('register')">
+          <span class="nav-icon">➕</span> Register Product
+        </a>
+        <a class="nav-item" data-page="transfer" onclick="showPage('transfer')">
+          <span class="nav-icon">🔄</span> Transfer Ownership
+        </a>
+        <a class="nav-item" data-page="recall" onclick="showPage('recall')">
+          <span class="nav-icon">⚠️</span> Recall Product
+        </a>
+        <a class="nav-item" data-page="allProducts" onclick="showPage('allProducts')">
+          <span class="nav-icon">📦</span> All Products
+        </a>
+        <a class="nav-item" data-page="txHistory" onclick="showPage('txHistory')">
+          <span class="nav-icon">📋</span> Transaction History
+        </a>
+        <a class="nav-item" data-page="ledgerExplorer" onclick="showPage('ledgerExplorer')">
+          <span class="nav-icon">🔍</span> Ledger Explorer
+        </a>
+      </div>
+      <div id="retailerNav" class="hidden">
+        <a class="nav-item" data-page="verify" onclick="showPage('verify')">
+          <span class="nav-icon">✅</span> Verify Product
+        </a>
+        <a class="nav-item" data-page="transfer" onclick="showPage('transfer')">
+          <span class="nav-icon">🔄</span> Transfer Ownership
+        </a>
+        <a class="nav-item" data-page="allProducts" onclick="showPage('allProducts')">
+          <span class="nav-icon">📦</span> All Products
+        </a>
+        <a class="nav-item" data-page="txHistory" onclick="showPage('txHistory')">
+          <span class="nav-icon">📋</span> Transaction History
+        </a>
+        <a class="nav-item" data-page="ledgerExplorer" onclick="showPage('ledgerExplorer')">
+          <span class="nav-icon">🔍</span> Ledger Explorer
+        </a>
+      </div>
+      <div id="customerNav" class="hidden">
+        <a class="nav-item" data-page="verify" onclick="showPage('verify')">
+          <span class="nav-icon">✅</span> Verify Product
+        </a>
+        <a class="nav-item" data-page="allProducts" onclick="showPage('allProducts')">
+          <span class="nav-icon">📦</span> Browse Products
+        </a>
+        <a class="nav-item" data-page="txHistory" onclick="showPage('txHistory')">
+          <span class="nav-icon">📋</span> Transaction History
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="switch-role-btn" onclick="switchRole()">⇄ Switch Role</button>
+      <div class="network-status">
+        <span class="net-dot"></span>
+        <div>
+          <div class="net-label">Network Active</div>
+          <div class="net-detail">Channel: mychannel</div>
+          <div class="net-detail">Chaincode: ProductContract</div>
+          <div class="net-detail">Ledger: ledger.json</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENT AREA -->
+  <main class="content">
+
+    <!-- ── EXPORT CSV ── -->
+    <div class="top-bar">
+      <div id="topBarTime" class="top-time"></div>
+      <button class="export-btn" onclick="exportCSV()">⬇ Export CSV</button>
+    </div>
+
+    <!-- ════════════ DASHBOARD ════════════ -->
+    <div id="page-dashboard" class="page active">
+      <div class="page-header">
+        <h2>Dashboard</h2>
+        <p>Blockchain network overview and statistics</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card purple">
+          <div class="stat-label">Total Products</div>
+          <div id="statTotal" class="stat-value">0</div>
+          <div class="stat-sub">On the ledger</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">Registered</div>
+          <div id="statRegistered" class="stat-value">0</div>
+          <div class="stat-sub">Active products</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-label">Transferred</div>
+          <div id="statTransferred" class="stat-value">0</div>
+          <div class="stat-sub">Ownership changes</div>
+        </div>
+        <div class="stat-card pink">
+          <div class="stat-label">Transactions</div>
+          <div id="statTx" class="stat-value">0</div>
+          <div class="stat-sub">On-chain records</div>
+        </div>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">● Smart Contract Activity</div>
+          <canvas id="activityChart" height="200"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">● Product Status</div>
+          <canvas id="statusChart" height="200"></canvas>
+        </div>
+      </div>
+      <div class="recent-tx-card">
+        <div class="recent-header">
+          <div class="chart-title">● Recent Transactions</div>
+          <button class="view-all-btn" onclick="showPage('txHistory')">View All</button>
+        </div>
+        <div id="recentTxList" class="recent-tx-list"></div>
+      </div>
+    </div>
+
+    <!-- ════════════ REGISTER PRODUCT ════════════ -->
+    <div id="page-register" class="page">
+      <div class="page-header">
+        <h2>Register Product</h2>
+        <p>Invoke RegisterProduct() on the Hyperledger Fabric ledger</p>
+      </div>
+      <h3 class="form-title">Register Product</h3>
+      <p class="form-sub">Invoke RegisterProduct() — permanently record a new product on the Hyperledger Fabric ledger</p>
+
+      <div class="flow-steps">
+        <div class="flow-step active-step"><div class="flow-icon">🏭</div><div class="flow-label">Manufacturer</div><div class="flow-desc">Fill product details</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-icon">📜</div><div class="flow-label">Smart Contract</div><div class="flow-desc">RegisterProduct()</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-icon">🔍</div><div class="flow-label">Validation</div><div class="flow-desc">Check duplicate ID</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-icon">🔗</div><div class="flow-label">Ledger</div><div class="flow-desc">Saved permanently</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="form-card">
+          <div class="section-dot">● Product Information</div>
+          <label>PRODUCT ID *</label>
+          <input id="regProductID" type="text" placeholder="e.g. P001" class="input"/>
+          <small>Unique key stored on the blockchain ledger</small>
+          <label>PRODUCT NAME *</label>
+          <input id="regProductName" type="text" placeholder="e.g. iPhone 17 Pro" class="input"/>
+          <label>MANUFACTURER *</label>
+          <input id="regManufacturer" type="text" placeholder="e.g. Apple Inc." class="input"/>
+          <label>CATEGORY</label>
+          <input id="regCategory" type="text" placeholder="e.g. Electronics" class="input"/>
+          <label>MANUFACTURE DATE *</label>
+          <input id="regDate" type="date" class="input"/>
+          <button class="invoke-btn" onclick="registerProduct()">▶ Invoke: RegisterProduct()</button>
+        </div>
+        <div class="result-card">
+          <div class="result-header">
+            <div class="section-dot">● Ledger Response</div>
+            <span id="regStatus" class="status-pill pending">PENDING</span>
+          </div>
+          <pre id="regResult" class="terminal">// Waiting for transaction...
+// Function: RegisterProduct()
+// Channel: mychannel | Org1MSP</pre>
+          <div class="what-happens">
+            <div class="section-dot">● What Happens</div>
+            <p>1. Smart contract checks ProductExists(productID)<br/>
+            2. If new: creates JSON asset in world state<br/>
+            3. putState(productID, productJSON) writes to ledger<br/>
+            4. Transaction ID &amp; Block Number generated</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ VERIFY PRODUCT ════════════ -->
+    <div id="page-verify" class="page">
+      <div class="page-header">
+        <h2>Verify Product</h2>
+        <p>Query VerifyProduct() — Authentic, Recalled, or Not Found</p>
+      </div>
+      <h3 class="form-title">Verify Product</h3>
+      <p class="form-sub">Query VerifyProduct() — check if a product is genuine, recalled, or not found on the blockchain</p>
+
+      <div class="flow-steps">
+        <div class="flow-step active-step"><div class="flow-icon">👤</div><div class="flow-label">Customer</div><div class="flow-desc">Enters Product ID</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-icon">📜</div><div class="flow-label">Smart Contract</div><div class="flow-desc">VerifyProduct()</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-icon">🔗</div><div class="flow-label">Ledger Query</div><div class="flow-desc">Read world state</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-icon">✅</div><div class="flow-label">Result</div><div class="flow-desc">Authentic or Fake</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="form-card">
+          <div class="section-dot">● Check Authenticity</div>
+          <label>PRODUCT ID</label>
+          <input id="verifyID" type="text" placeholder="Enter Product ID e.g. P001" class="input"/>
+          <small>System will check the blockchain ledger instantly</small>
+          <button class="invoke-btn green-btn" onclick="verifyProduct()">▶ Query: VerifyProduct()</button>
+        </div>
+        <div class="result-card">
+          <div class="result-header">
+            <div class="section-dot">● Raw Ledger Response</div>
+            <span id="verifyStatus" class="status-pill pending">PENDING</span>
+          </div>
+          <pre id="verifyResult" class="terminal">// Waiting for query...
+// VerifyProduct()
+// Returns product JSON or NOT FOUND</pre>
+        </div>
+      </div>
+      <div id="verifyBanner" class="verify-banner hidden"></div>
+    </div>
+
+    <!-- ════════════ TRANSFER OWNERSHIP ════════════ -->
+    <div id="page-transfer" class="page">
+      <div class="page-header">
+        <h2>Transfer Ownership</h2>
+        <p>Invoke TransferOwnership() — update product owner on blockchain</p>
+      </div>
+      <h3 class="form-title">Transfer Ownership</h3>
+      <p class="form-sub">Invoke TransferOwnership() — update who owns a product on the blockchain ledger</p>
+
+      <div class="flow-steps">
+        <div class="flow-step active-step"><div class="flow-icon">🏭</div><div class="flow-label">Current Owner</div><div class="flow-desc">Initiates transfer</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-icon">📜</div><div class="flow-label">Smart Contract</div><div class="flow-desc">TransferOwnership()</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-icon">🔗</div><div class="flow-label">Ledger Update</div><div class="flow-desc">New owner saved</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-icon">✅</div><div class="flow-label">Confirmed</div><div class="flow-desc">Immutable on-chain</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="form-card">
+          <div class="section-dot">● Transfer Details</div>
+          <label>PRODUCT ID *</label>
+          <input id="txProductID" type="text" placeholder="e.g. P001" class="input"/>
+          <label>NEW OWNER *</label>
+          <input id="txNewOwner" type="text" placeholder="e.g. MyShop Kuantan" class="input"/>
+          <label>TRANSFERRED BY</label>
+          <input id="txTransferredBy" type="text" placeholder="e.g. Apple Inc." class="input"/>
+          <small>This change is permanent and cannot be undone</small>
+          <button class="invoke-btn" onclick="transferOwnership()">▶ Invoke: TransferOwnership()</button>
+        </div>
+        <div class="result-card">
+          <div class="result-header">
+            <div class="section-dot">● Transaction Result</div>
+            <span id="txStatus" class="status-pill pending">PENDING</span>
+          </div>
+          <pre id="txResult" class="terminal">// Waiting for transaction...
+// TransferOwnership()
+// Updates owner field in world state</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ RECALL PRODUCT ════════════ -->
+    <div id="page-recall" class="page">
+      <div class="page-header">
+        <h2>Recall Product</h2>
+        <p>Invoke RecallProduct() — mark product as RECALLED or COUNTERFEIT</p>
+      </div>
+      <div class="two-col">
+        <div class="form-card">
+          <div class="section-dot">● Recall Details</div>
+          <label>PRODUCT ID *</label>
+          <input id="recallID" type="text" placeholder="e.g. P001" class="input"/>
+          <label>RECALL REASON *</label>
+          <textarea id="recallReason" placeholder="e.g. Safety defect found in battery" class="input" rows="3"></textarea>
+          <label>RECALL TYPE</label>
+          <select id="recallType" class="input">
+            <option value="RECALLED">RECALLED — Product defect/safety issue</option>
+            <option value="COUNTERFEIT">COUNTERFEIT — Fake product detected</option>
+          </select>
+          <button class="invoke-btn danger-btn" onclick="recallProduct()">▶ Invoke: RecallProduct()</button>
+        </div>
+        <div class="result-card">
+          <div class="result-header">
+            <div class="section-dot">● Transaction Result</div>
+            <span id="recallStatus" class="status-pill pending">PENDING</span>
+          </div>
+          <pre id="recallResult" class="terminal">// Waiting for recall invocation...
+// RecallProduct()
+// Updates status to RECALLED or COUNTERFEIT</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ ALL PRODUCTS ════════════ -->
+    <div id="page-allProducts" class="page">
+      <div class="page-header">
+        <h2>All Products</h2>
+        <p>GetAllProducts() — reads complete world state from the ledger</p>
+      </div>
+      <div class="table-card">
+        <div class="table-header">
+          <div class="section-dot">● Ledger World State</div>
+          <button class="refresh-btn" onclick="loadAllProducts()">↺ Refresh</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="productsTable">
+            <thead>
+              <tr>
+                <th>PRODUCT ID</th><th>PRODUCT NAME</th><th>CATEGORY</th>
+                <th>MANUFACTURER</th><th>CURRENT OWNER</th><th>DATE</th>
+                <th>STATUS</th><th>TRANSACTION ID</th>
+              </tr>
+            </thead>
+            <tbody id="productsBody"><tr><td colspan="8" class="empty-row">No products yet</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ TRANSACTION HISTORY ════════════ -->
+    <div id="page-txHistory" class="page">
+      <div class="page-header">
+        <h2>Transaction History</h2>
+        <p>Complete on-chain transaction log from transactions.json</p>
+      </div>
+      <div class="table-card">
+        <div class="table-header">
+          <div class="section-dot">● Block Log</div>
+          <button class="refresh-btn" onclick="loadTxHistory()">↺ Refresh</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="txTable">
+            <thead>
+              <tr>
+                <th>BLOCK #</th><th>TRANSACTION ID</th><th>FUNCTION</th>
+                <th>CHANNEL</th><th>STATUS</th><th>TIMESTAMP</th>
+              </tr>
+            </thead>
+            <tbody id="txBody"><tr><td colspan="6" class="empty-row">No transactions yet</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ LEDGER EXPLORER ════════════ -->
+    <div id="page-ledgerExplorer" class="page">
+      <div class="page-header">
+        <h2>Ledger Explorer</h2>
+        <p>Raw world state and transaction log — proof of blockchain storage</p>
+      </div>
+      <div class="explorer-grid">
+        <div class="explorer-card">
+          <div class="explorer-header">
+            <span class="section-dot">● ledger.json (World State)</span>
+            <button class="refresh-btn" onclick="loadLedgerRaw()">↺ Refresh</button>
+          </div>
+          <pre id="ledgerRaw" class="terminal big-terminal">// Loading world state...</pre>
+        </div>
+        <div class="explorer-card">
+          <div class="explorer-header">
+            <span class="section-dot">● transactions.json (Block Log)</span>
+          </div>
+          <pre id="txRaw" class="terminal big-terminal">// Loading transaction log...</pre>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

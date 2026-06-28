@@ -1,0 +1,102 @@
+{
+  "P001": {
+    "productID": "P001",
+    "productName": "Iphone",
+    "manufacturer": "Apple Inc",
+    "manufactureDate": "2026-06-15",
+    "category": "Electronics",
+    "owner": "SAMSUNG",
+    "status": "TRANSFERRED",
+    "history": [
+      {
+        "action": "REGISTERED",
+        "by": "Apple Inc",
+        "timestamp": "2026-06-15T10:08:31.819Z"
+      },
+      {
+        "action": "TRANSFER",
+        "from": "Apple Inc",
+        "to": "SAMSUNG",
+        "by": "Apple Inc",
+        "timestamp": "2026-06-15T10:08:58.821Z"
+      },
+      {
+        "action": "RECALLED",
+        "reason": "fake product",
+        "by": "Apple Inc",
+        "timestamp": "2026-06-15T10:09:28.209Z"
+      },
+      {
+        "action": "TRANSFER",
+        "from": "SAMSUNG",
+        "to": "SAMSUNG",
+        "by": "Apple Inc",
+        "timestamp": "2026-06-15T16:21:41.641Z"
+      }
+    ],
+    "txId": "TXLHGLWRSMPTMQFF7SSP",
+    "registeredAt": "2026-06-15T10:08:31.819Z",
+    "recallReason": "fake product"
+  },
+  "P003": {
+    "productID": "P003",
+    "productName": "Nike Air Max 270",
+    "manufacturer": "Nike Inc",
+    "manufactureDate": "2026-06-18",
+    "category": "Fashion",
+    "owner": "Nike Inc",
+    "status": "REGISTERED",
+    "history": [
+      {
+        "action": "REGISTERED",
+        "by": "Nike Inc",
+        "timestamp": "2026-06-18T06:07:26.792Z"
+      }
+    ],
+    "txId": "TXS81AGAT0URMQJ3LFEV",
+    "registeredAt": "2026-06-18T06:07:26.792Z"
+  },
+  "P002": {
+    "productID": "P002",
+    "productName": "Rolex Submariner",
+    "manufacturer": "Rolex SA",
+    "manufactureDate": "2026-06-18",
+    "category": "Luxury Goods",
+    "owner": "Rolex SA",
+    "status": "REGISTERED",
+    "history": [
+      {
+        "action": "REGISTERED",
+        "by": "Rolex SA",
+        "timestamp": "2026-06-18T06:51:41.208Z"
+      }
+    ],
+    "txId": "TX0UOFA7YOY2MQJ56BKO",
+    "registeredAt": "2026-06-18T06:51:41.208Z"
+  },
+  "P004": {
+    "productID": "P004",
+    "productName": "Paracetamol",
+    "manufacturer": "pharmacy",
+    "manufactureDate": "2026-06-18",
+    "category": "medicine",
+    "owner": "pharmacy 2",
+    "status": "TRANSFERRED",
+    "history": [
+      {
+        "action": "REGISTERED",
+        "by": "pharmacy",
+        "timestamp": "2026-06-18T06:52:21.392Z"
+      },
+      {
+        "action": "TRANSFER",
+        "from": "pharmacy",
+        "to": "pharmacy 2",
+        "by": "pharmacy",
+        "timestamp": "2026-06-18T06:53:20.448Z"
+      }
+    ],
+    "txId": "TXMTY3YS78G0MQJ58G5C",
+    "registeredAt": "2026-06-18T06:52:21.392Z"
+  }
+}
